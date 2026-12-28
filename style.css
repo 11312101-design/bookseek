@@ -687,3 +687,42 @@ html.night-mode::-webkit-scrollbar-thumb {
 html.night-mode .book-cover-3d-img {
   filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.75));
 }
+
+/* 手機版頂部右側兩顆按鈕平均分配、不凸出（桌機維持原樣） */
+@media (max-width: 767px) {
+  .navbar .d-flex,
+  header .d-flex,
+  .nav-actions,
+  .header-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+    min-width: 0 !important;
+  }
+
+  /* 讓會員登入與模式切換平均吃寬度，不讓一邊獨大 */
+  .navbar .d-flex > *,
+  header .d-flex > *,
+  .nav-actions > *,
+  .header-actions > * {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    height: 34px !important;
+    padding: 0 8px !important;
+    font-size: 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+  }
+
+  /* 手機版模式按鈕只留圖示，隱藏「日間/夜間模式」文字 */
+  #themeToggle .theme-label,
+  #themeToggle .mode-text,
+  [data-theme-toggle] span:not(.icon):not(svg),
+  .theme-toggle span:not(.icon):not(svg) {
+    display: none !important;
+  }
+}
