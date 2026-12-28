@@ -687,3 +687,38 @@ html.night-mode::-webkit-scrollbar-thumb {
 html.night-mode .book-cover-3d-img {
   filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.75));
 }
+
+/* 手機版頂部導覽列防換行與排版修正 */
+@media (max-width: 576px) {
+  /* 確保導覽列本身不會被按鈕撐凸 */
+  .navbar, header {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  /* 左側 Logo 稍微縮小一點，讓出空間給右邊按鈕 */
+  .navbar-brand {
+    font-size: 1rem !important;
+    margin-right: 6px !important;
+  }
+
+  /* 右側按鈕群組統一不換行、不擠壓 */
+  .navbar .btn,
+  header .btn,
+  .nav-actions button,
+  .nav-actions a {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 12px !important;
+    padding: 5px 10px !important;
+    line-height: 1.2 !important;
+    border-radius: 999px !important;
+    height: auto !important;
+  }
+
+  /* 如果「會員登入」跟「日間模式」還是太擠，可把日間模式文字隱藏只留太陽/月亮圖示 */
+  #themeToggle .theme-text,
+  .theme-toggle-text {
+    display: none !important;
+  }
+}
