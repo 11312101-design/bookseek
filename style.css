@@ -690,35 +690,53 @@ html.night-mode .book-cover-3d-img {
 
 /* 手機版頂部導覽列防換行與排版修正 */
 @media (max-width: 576px) {
-  /* 確保導覽列本身不會被按鈕撐凸 */
+  /* 1. 頂部列收緊並防超出螢幕 */
   .navbar, header {
-    padding-left: 10px !important;
-    padding-right: 10px !important;
+    padding: 6px 8px !important;
+    gap: 6px !important;
+    overflow: hidden !important;
+    max-width: 100vw !important;
   }
 
-  /* 左側 Logo 稍微縮小一點，讓出空間給右邊按鈕 */
+  /* 2. 品牌字體縮小，留出右側空間 */
   .navbar-brand {
-    font-size: 1rem !important;
-    margin-right: 6px !important;
+    font-size: 0.9rem !important;
+    margin-right: auto !important;
+    white-space: nowrap !important;
+    min-width: 0 !important;
   }
 
-  /* 右側按鈕群組統一不換行、不擠壓 */
+  /* 3. 會員登入往左靠一點、變扁平 */
   .navbar .btn,
   header .btn,
   .nav-actions button,
   .nav-actions a {
     white-space: nowrap !important;
     flex-shrink: 0 !important;
-    font-size: 12px !important;
-    padding: 5px 10px !important;
+    font-size: 11px !important;
+    padding: 4px 9px !important;
+    margin-right: 4px !important;
     line-height: 1.2 !important;
-    border-radius: 999px !important;
     height: auto !important;
   }
 
-  /* 如果「會員登入」跟「日間模式」還是太擠，可把日間模式文字隱藏只留太陽/月亮圖示 */
-  #themeToggle .theme-text,
-  .theme-toggle-text {
-    display: none !important;
+  /* 4. 隱藏「日間／夜間模式」文字，只留圖示 */
+  #themeToggle,
+  [data-theme-toggle],
+  .theme-toggle {
+    font-size: 0 !important;
+    padding: 4px 6px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    flex-shrink: 0 !important;
+  }
+  #themeToggle i,
+  #themeToggle svg,
+  [data-theme-toggle] i,
+  [data-theme-toggle] svg,
+  .theme-toggle i,
+  .theme-toggle svg {
+    font-size: 15px !important;
+    margin: 0 !important;
   }
 }
